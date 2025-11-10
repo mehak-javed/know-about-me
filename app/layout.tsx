@@ -16,8 +16,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Devfolio | Portfolio Website using Next.js, Tailwind CSS, and Framer Motion",
-  description: "Devfolio is a portfolio website for developers to showcase their projects and skills.",
+  title: "Know Me More - Mehak Javed",
+  description: "Know Me More is a personal portfolio website showcasing the projects and skills of Mehak Javed.",
+  icons: {
+    icon: '/black.png',
+  },
 };
 
 export default function RootLayout({
