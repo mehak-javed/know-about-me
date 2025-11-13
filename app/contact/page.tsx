@@ -51,74 +51,80 @@ export default function Contact() {
   }
 
   return (
-    <div className="w-full h-screen p-20 dark:bg-black bg-white">
+    <div className="w-full min-h-screen p-4 sm:p-6 md:p-10 lg:p-20 dark:bg-black bg-white">
       <motion.h1 
-        className="text-4xl font-bold mb-8 text-center"
+        className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 sm:mb-8 md:mb-12 text-center"
         {...fadeInUp}
       >
         Contact Me
       </motion.h1>
       
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 max-w-7xl mx-auto">
         {/* Contact Information */}
         <motion.div 
-          className="space-y-8"
+          className="space-y-6 sm:space-y-8"
           {...slideInLeft}
         >
           <motion.div {...fadeInUp}>
-            <h2 className="text-2xl font-semibold mb-4">Get in Touch</h2>
-            <p className="text-secondary">
+            <h2 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">Get in Touch</h2>
+            <p className="text-secondary text-sm sm:text-base">
               I&apos;m always open to discussing new projects, creative ideas, or
               opportunities to be part of your visions.
             </p>
           </motion.div>
           
           <motion.div 
-            className="space-y-4"
+            className="space-y-4 sm:space-y-6"
             variants={fadeIn}
             initial="initial"
             animate="animate"
           >
             <motion.div 
-              className="flex items-center gap-4"
+              className="flex items-start sm:items-center gap-3 sm:gap-4"
               variants={fadeInUp}
               whileHover={{ x: 10 }}
               transition={{ type: "spring", stiffness: 300 }}
             >
-              <FaEnvelope className="h-6 w-6 text-[#ff001a]" />
-              <div>
-                <h3 className="font-semibold">Email</h3>
-                <a href="mailto:mjrajpoot0927@gmail.com" className="text-secondary hover:text-[#bf5c66]">
+              <FaEnvelope className="h-5 w-5 sm:h-6 sm:w-6 text-[#ff001a] flex-shrink-0 mt-1 sm:mt-0" />
+              <div className="min-w-0">
+                <h3 className="font-semibold text-sm sm:text-base">Email</h3>
+                <a 
+                  href="mailto:mjrajpoot0927@gmail.com" 
+                  className="text-secondary hover:text-[#bf5c66] text-xs sm:text-sm break-all"
+                >
                   mjrajpoot0927@gmail.com
                 </a>
               </div>
             </motion.div>
             
             <motion.div 
-              className="flex items-center gap-4"
+              className="flex items-start sm:items-center gap-3 sm:gap-4"
               variants={fadeInUp}
               whileHover={{ x: 10 }}
               transition={{ type: "spring", stiffness: 300 }}
             >
-              <FaPhone className="h-6 w-6 text-[#ff001a]" />
+              <FaPhone className="h-5 w-5 sm:h-6 sm:w-6 text-[#ff001a] flex-shrink-0 mt-1 sm:mt-0" />
               <div>
-                <h3 className="font-semibold">Phone</h3>
-                <a href="tel:+1234567890" className="text-secondary hover:text-[#bf5c66]">
+                <h3 className="font-semibold text-sm sm:text-base">Phone</h3>
+                <a 
+                  href="tel:+393517650486" 
+                  className="text-secondary hover:text-[#bf5c66] text-xs sm:text-sm"
+                >
                   +393517650486
                 </a>
               </div>
             </motion.div>
             
             <motion.div 
-              className="flex items-center gap-4"
+              className="flex items-start sm:items-center gap-3 sm:gap-4"
               variants={fadeInUp}
               whileHover={{ x: 10 }}
               transition={{ type: "spring", stiffness: 300 }}
             >
-              <FaMapMarkerAlt className="h-6 w-6 text-[#ff001a]" />
+              <FaMapMarkerAlt className="h-5 w-5 sm:h-6 sm:w-6 text-[#ff001a] flex-shrink-0 mt-1 sm:mt-0" />
               <div>
-                <h3 className="font-semibold">Location</h3>
-                <p className="text-secondary">Viale San Martino, Italy</p>
+                <h3 className="font-semibold text-sm sm:text-base">Location</h3>
+                <p className="text-secondary text-xs sm:text-sm">Viale San Martino, Italy</p>
               </div>
             </motion.div>
           </motion.div>
@@ -126,12 +132,12 @@ export default function Contact() {
         
         {/* Contact Form */}
         <motion.div 
-          className="bg-white dark:bg-dark/50 p-6 rounded-lg shadow-md"
+          className="bg-white dark:bg-dark/50 p-4 sm:p-6 lg:p-8 rounded-lg shadow-md"
           {...slideInRight}
         >
           <motion.form 
             onSubmit={handleSubmit} 
-            className="space-y-6"
+            className="space-y-4 sm:space-y-6"
             variants={fadeIn}
             initial="initial"
             animate="animate"
@@ -147,7 +153,7 @@ export default function Contact() {
                 value={formData.name}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-2 rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-dark focus:ring-2 focus:ring-[#bf5c66] focus:border-transparent"
+                className="w-full px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-dark focus:ring-2 focus:ring-[#bf5c66] focus:border-transparent transition-all"
               />
             </motion.div>
             
@@ -162,7 +168,7 @@ export default function Contact() {
                 value={formData.email}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-2 rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-dark focus:ring-2 focus:ring-[#bf5c66] focus:border-transparent"
+                className="w-full px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-dark focus:ring-2 focus:ring-[#bf5c66] focus:border-transparent transition-all"
               />
             </motion.div>
             
@@ -177,14 +183,14 @@ export default function Contact() {
                 onChange={handleChange}
                 required
                 rows={4}
-                className="w-full px-4 py-2 rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-dark focus:ring-2 focus:ring-primary focus:border-transparent"
+                className="w-full px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-dark focus:ring-2 focus:ring-[#bf5c66] focus:border-transparent transition-all resize-none"
               />
             </motion.div>
             
             <motion.button
               type="submit"
               disabled={status === 'loading'}
-              className="w-full btn btn-primary bg-[#ff001a] "
+              className="w-full btn btn-primary bg-[#ff001a] text-white py-2 sm:py-3 rounded-md font-medium text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#cc0015] transition-colors"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
@@ -193,7 +199,7 @@ export default function Contact() {
             
             {status === 'success' && (
               <motion.p 
-                className="text-green-500 text-center"
+                className="text-green-500 text-center text-sm sm:text-base"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
               >
@@ -203,7 +209,7 @@ export default function Contact() {
             
             {status === 'error' && (
               <motion.p 
-                className="text-red-500 text-center"
+                className="text-red-500 text-center text-sm sm:text-base"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
               >
@@ -215,4 +221,4 @@ export default function Contact() {
       </div>
     </div>
   )
-} 
+}
